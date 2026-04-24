@@ -1,0 +1,19 @@
+{
+  "name": "fitness-checkin-vue",
+  "appid": "__UNI__FITCHECK",
+  "description": "High-end dark fitness check-in mini program built with uni-app Vue.",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "wx9520453a2114ea8d",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": false
+    },
+    "usingComponents": true
+  }
+}

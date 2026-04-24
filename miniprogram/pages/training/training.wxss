@@ -1,0 +1,168 @@
+.page-head {
+  padding: 28rpx;
+}
+
+.page-head__title {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #1f3430;
+}
+
+.page-head__meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7a7065;
+}
+
+.tabs {
+  margin-top: 24rpx;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.tabs__item {
+  padding: 18rpx 0;
+  text-align: center;
+  border-radius: 22rpx;
+  background: rgba(29, 111, 95, 0.07);
+  color: #346359;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.tabs__item--active {
+  background: #1d6f5f;
+  color: #fff;
+}
+
+.training-block {
+  padding: 28rpx;
+}
+
+.training-block__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.subsection {
+  margin-top: 28rpx;
+}
+
+.subsection__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #263732;
+}
+
+.warmup-list,
+.note-list {
+  margin-top: 14rpx;
+}
+
+.warmup-item,
+.note-item,
+.text-block {
+  padding: 18rpx 22rpx;
+  margin-top: 12rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #5f564b;
+}
+
+.exercise-list {
+  margin-top: 14rpx;
+}
+
+.exercise-item {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx;
+  margin-top: 14rpx;
+  border-radius: 26rpx;
+  background: rgba(255, 255, 255, 0.86);
+  border: 2rpx solid transparent;
+}
+
+.exercise-item--checked {
+  border-color: rgba(29, 111, 95, 0.4);
+  background: rgba(230, 245, 241, 0.88);
+}
+
+.exercise-item__check {
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 14rpx;
+  background: rgba(29, 111, 95, 0.12);
+  color: #1d6f5f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.exercise-item__body {
+  flex: 1;
+}
+
+.exercise-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.exercise-item__name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #28322f;
+}
+
+.exercise-item__meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6d6459;
+}
+
+.exercise-item__note {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #81776c;
+  line-height: 1.6;
+}
+
+.complete-btn {
+  margin-top: 28rpx;
+  height: 92rpx;
+}
+
+.history {
+  margin-top: 28rpx;
+  padding: 28rpx;
+}
+
+.history__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(82, 71, 53, 0.08);
+}
+
+.history__date {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.history__meta {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #756b60;
+}

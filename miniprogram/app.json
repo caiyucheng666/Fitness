@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/training/training",
+    "pages/diet/diet",
+    "pages/weight/weight",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "训练打卡",
+    "navigationBarBackgroundColor": "#f7f3eb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f3eb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#6d6557",
+    "selectedColor": "#1d6f5f",
+    "backgroundColor": "#fffaf2",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/training/training",
+        "text": "训练"
+      },
+      {
+        "pagePath": "pages/diet/diet",
+        "text": "饮食"
+      },
+      {
+        "pagePath": "pages/weight/weight",
+        "text": "体重"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

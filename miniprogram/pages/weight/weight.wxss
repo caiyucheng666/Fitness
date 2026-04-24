@@ -1,0 +1,92 @@
+.page-head,
+.chart-card,
+.history {
+  padding: 28rpx;
+}
+
+.page-head__title {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #21342f;
+}
+
+.page-head__meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #786e63;
+}
+
+.date-nav {
+  margin-top: 24rpx;
+  display: grid;
+  grid-template-columns: 140rpx 1fr 140rpx;
+  gap: 16rpx;
+}
+
+.date-nav__btn,
+.date-nav__current {
+  height: 82rpx;
+  border-radius: 22rpx;
+  background: rgba(29, 111, 95, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d6f5f;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.weight-form {
+  margin-top: 24rpx;
+}
+
+.weight-form__btn {
+  margin-top: 18rpx;
+  height: 88rpx;
+}
+
+.chart-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18rpx;
+  align-items: center;
+}
+
+.range-switch {
+  display: flex;
+  gap: 12rpx;
+}
+
+.range-switch__item {
+  padding: 14rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(29, 111, 95, 0.08);
+  color: #1d6f5f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.range-switch__item--active {
+  background: #1d6f5f;
+  color: #fff;
+}
+
+.chart-canvas {
+  margin-top: 20rpx;
+  width: 100%;
+  border-radius: 24rpx;
+  background: #fffaf2;
+}
+
+.history {
+  margin-top: 24rpx;
+}
+
+.history__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(82, 71, 53, 0.08);
+  font-size: 26rpx;
+}

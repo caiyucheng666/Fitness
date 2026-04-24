@@ -1,0 +1,62 @@
+<view class="page-shell">
+  <view class="card page-head">
+    <view class="page-head__title">晨重记录</view>
+    <view class="page-head__meta">{{currentDate}} {{weekdayLabel}}</view>
+
+    <view class="date-nav">
+      <view class="date-nav__btn" bindtap="goPrevDate">前一天</view>
+      <picker mode="date" value="{{currentDate}}" bindchange="handleDateChange">
+        <view class="date-nav__current">{{currentDate}}</view>
+      </picker>
+      <view class="date-nav__btn" bindtap="goNextDate">后一天</view>
+    </view>
+
+    <view class="weight-form">
+      <input
+        class="input"
+        type="digit"
+        placeholder="输入晨重（kg）"
+        value="{{weightInput}}"
+        bindinput="handleInput"
+      />
+      <button class="btn-primary weight-form__btn" bindtap="saveWeight">保存体重</button>
+    </view>
+  </view>
+
+  <view class="section card chart-card">
+    <view class="chart-card__top">
+      <view>
+        <view class="section-title">体重趋势图</view>
+        <view class="section-subtitle">{{rangeSummary}}</view>
+      </view>
+      <view class="range-switch">
+        <view
+          class="range-switch__item {{rangeDays === 7 ? 'range-switch__item--active' : ''}}"
+          data-range="7"
+          bindtap="changeRange"
+        >
+          7 天
+        </view>
+        <view
+          class="range-switch__item {{rangeDays === 30 ? 'range-switch__item--active' : ''}}"
+          data-range="30"
+          bindtap="changeRange"
+        >
+          30 天
+        </view>
+      </view>
+    </view>
+    <canvas canvas-id="weightChart" class="chart-canvas" style="width: 100%; height: 360rpx;" width="640" height="360" />
+  </view>
+
+  <view class="section card history">
+    <view class="section-title">历史晨重</view>
+    <view class="history__list" wx:if="{{history.length}}">
+      <view class="history__item" wx:for="{{history}}" wx:key="date">
+        <text>{{item.date}}</text>
+        <text>{{item.weightKg}} kg</text>
+      </view>
+    </view>
+    <view class="section-subtitle" wx:else>还没有历史记录，今天先记一条。</view>
+  </view>
+</view>

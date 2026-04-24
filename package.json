@@ -1,0 +1,13 @@
+{
+  "name": "fitness-checkin-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "uni-app Vue fitness check-in mini program",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "dev:h5": "uni"
+  },
+  "dependencies": {
+    "vue": "^3.4.21"
+  }
+}

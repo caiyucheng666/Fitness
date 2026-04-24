@@ -1,0 +1,59 @@
+<view class="page-shell">
+  <view class="card page-head">
+    <view class="page-head__top">
+      <view>
+        <view class="page-head__title">每日饮食记录</view>
+        <view class="page-head__meta">{{currentDate}} {{weekdayLabel}}</view>
+      </view>
+      <view class="pill pill--gold">{{completionText}}</view>
+    </view>
+
+    <view class="date-nav">
+      <view class="date-nav__btn" bindtap="goPrevDate">前一天</view>
+      <picker mode="date" value="{{currentDate}}" bindchange="handleDateChange">
+        <view class="date-nav__current">{{currentDate}}</view>
+      </picker>
+      <view class="date-nav__btn" bindtap="goNextDate">后一天</view>
+    </view>
+  </view>
+
+  <view
+    class="section card meal-card"
+    wx:for="{{meals}}"
+    wx:key="mealType"
+  >
+    <view class="meal-card__top">
+      <view>
+        <view class="meal-card__title">{{item.mealLabel}}</view>
+        <view class="meal-card__guide">{{item.guideText}}</view>
+      </view>
+      <view
+        class="meal-card__toggle {{item.done ? 'meal-card__toggle--active' : ''}}"
+        data-meal-type="{{item.mealType}}"
+        bindtap="toggleMeal"
+      >
+        {{item.done ? '已完成' : '待打卡'}}
+      </view>
+    </view>
+    <view class="field-label">备注</view>
+    <textarea
+      class="textarea"
+      placeholder="记录吃了什么、是否偏离计划或当天状态"
+      value="{{item.note}}"
+      data-meal-type="{{item.mealType}}"
+      bindinput="handleMealNoteInput"
+      bindblur="handleMealNoteBlur"
+    />
+  </view>
+
+  <view class="section card history">
+    <view class="section-title">最近饮食完成率</view>
+    <view class="history__list" wx:if="{{history.length}}">
+      <view class="history__item" wx:for="{{history}}" wx:key="date">
+        <text>{{item.date}}</text>
+        <text>{{item.completionText}}</text>
+      </view>
+    </view>
+    <view class="section-subtitle" wx:else>切换日期即可查看历史饮食记录。</view>
+  </view>
+</view>

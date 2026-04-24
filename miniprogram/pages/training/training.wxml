@@ -1,0 +1,102 @@
+<view class="page-shell">
+  <view class="page-head card">
+    <view class="page-head__title">今日训练打卡</view>
+    <view class="page-head__meta">{{currentDate}} {{weekdayLabel}}</view>
+    <view class="tabs">
+      <view
+        class="tabs__item {{selectedDayType === item.value ? 'tabs__item--active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="value"
+        data-day-type="{{item.value}}"
+        bindtap="handleTabChange"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section card training-block" wx:if="{{template}}">
+    <view class="training-block__top">
+      <view>
+        <view class="section-title">{{template.title}}</view>
+        <view class="section-subtitle">{{template.weeklyRotationNote}}</view>
+      </view>
+      <view class="pill pill--green">{{completed ? '已完成' : '进行中'}}</view>
+    </view>
+
+    <view class="subsection">
+      <view class="subsection__title">热身动作</view>
+      <view class="warmup-list">
+        <view class="warmup-item" wx:for="{{template.warmups}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="subsection">
+      <view class="subsection__title">正式训练</view>
+      <view class="exercise-list">
+        <view
+          class="exercise-item {{item.checked ? 'exercise-item--checked' : ''}}"
+          wx:for="{{exerciseCards}}"
+          wx:key="id"
+          data-exercise-id="{{item.id}}"
+          bindtap="toggleExercise"
+        >
+          <view class="exercise-item__check">{{item.checked ? '✓' : ''}}</view>
+          <view class="exercise-item__body">
+            <view class="exercise-item__top">
+              <text class="exercise-item__name">{{item.name}}</text>
+              <text
+                class="pill {{item.mode === 'superset' ? 'pill--gold' : item.mode === 'dropset' ? 'pill--brick' : 'pill--green'}}"
+              >
+                {{item.mode === 'superset' ? '超级组' : item.mode === 'dropset' ? '递减组' : '常规'}}
+              </text>
+            </view>
+            <view class="exercise-item__meta">{{item.setsText}} · {{item.weightText}}</view>
+            <view class="exercise-item__note">{{item.note}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="subsection">
+      <view class="subsection__title">有氧建议</view>
+      <view class="text-block">{{template.cardioGuide}}</view>
+    </view>
+
+    <view class="subsection">
+      <view class="subsection__title">注意事项</view>
+      <view class="note-list">
+        <view class="note-item" wx:for="{{template.attentionNotes}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="subsection">
+      <view class="field-label">训练备注</view>
+      <textarea
+        class="textarea"
+        placeholder="记录今天状态、力竭感受或动作调整"
+        value="{{note}}"
+        bindinput="handleNoteInput"
+        bindblur="handleNoteBlur"
+      />
+    </view>
+
+    <button class="btn-primary complete-btn" bindtap="toggleComplete">
+      {{completed ? '取消完成训练' : '完成今日训练'}}
+    </button>
+  </view>
+
+  <view class="section card history">
+    <view class="section-title">最近训练记录</view>
+    <view class="history__list" wx:if="{{history.length}}">
+      <view class="history__item" wx:for="{{history}}" wx:key="date">
+        <view>
+          <view class="history__date">{{item.date}}</view>
+          <view class="history__meta">{{item.label}} · {{item.completedExerciseIds.length}} 个动作</view>
+        </view>
+        <view class="pill {{item.completed ? 'pill--green' : 'pill--gold'}}">{{item.completed ? '已完成' : '未完成'}}</view>
+      </view>
+    </view>
+    <view class="section-subtitle" wx:else>还没有训练记录，完成今天第一节训练吧。</view>
+  </view>
+</view>

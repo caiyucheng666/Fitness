@@ -1,0 +1,57 @@
+<view class="page-shell">
+  <view class="hero card">
+    <view class="hero__header">
+      <view>
+        <view class="hero__title">三分化训练记录</view>
+        <view class="hero__meta">{{currentDate}} {{weekdayLabel}}</view>
+      </view>
+      <view class="hero__settings" bindtap="openSettings">设置</view>
+    </view>
+    <view class="hero__recommend">
+      <text class="hero__recommend-label">推荐训练日</text>
+      <text class="hero__recommend-value">{{recommendedDayLabel}}</text>
+    </view>
+    <view class="hero__primary" wx:if="{{primaryCard}}">
+      <view class="hero__primary-label">{{primaryCard.title}}</view>
+      <view class="hero__primary-value">{{primaryCard.value}}</view>
+      <view class="hero__primary-detail">{{primaryCard.detail}}</view>
+    </view>
+    <view class="hero__secondary-list">
+      <view class="hero__secondary card" wx:for="{{secondaryCards}}" wx:key="key">
+        <view class="hero__secondary-top">
+          <text>{{item.title}}</text>
+          <text class="pill {{item.accent}}">{{item.value}}</text>
+        </view>
+        <view class="hero__secondary-detail">{{item.detail}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">快捷操作</view>
+    <view class="actions">
+      <view
+        class="actions__item btn-primary"
+        wx:for="{{quickActions}}"
+        wx:key="key"
+        data-url="{{item.url}}"
+        data-type="{{item.type}}"
+        bindtap="handleQuickAction"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section card insight">
+    <view class="section-title">体重趋势</view>
+    <view class="section-subtitle">{{recentWeightDeltaText}}</view>
+    <view class="insight__points" wx:if="{{recentWeightPoints.length}}">
+      <view class="insight__point" wx:for="{{recentWeightPoints}}" wx:key="date">
+        <text class="insight__date">{{item.date}}</text>
+        <text class="insight__weight">{{item.weightKg}} kg</text>
+      </view>
+    </view>
+    <view class="insight__empty" wx:else>最近 7 天还没有体重数据，去体重页记录第一条晨重。</view>
+  </view>
+</view>

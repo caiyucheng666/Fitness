@@ -1,0 +1,22 @@
+<view class="page-shell">
+  <view class="card settings-card">
+    <view class="section-title">首页默认展示</view>
+    <view class="section-subtitle">控制首页优先展示的摘要卡片</view>
+    <radio-group bindchange="changeHomePrimary">
+      <label class="radio-item" wx:for="{{homePrimaryOptions}}" wx:key="value">
+        <view class="radio-item__content">
+          <view class="radio-item__title">{{item.label}}</view>
+          <view class="radio-item__desc">{{item.value}}</view>
+        </view>
+        <radio value="{{item.value}}" checked="{{homePrimaryCard === item.value}}" color="#1d6f5f" />
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="card settings-card">
+    <view class="section-title">数据维护</view>
+    <view class="section-subtitle">用于恢复默认计划或清空本地缓存</view>
+    <button class="btn-secondary settings-btn" bindtap="reinitializePlans">重新初始化内置计划</button>
+    <button class="btn-secondary settings-btn settings-btn--danger" bindtap="resetAllData">重置全部本地数据</button>
+  </view>
+</view>

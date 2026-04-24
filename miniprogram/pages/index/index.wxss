@@ -1,0 +1,146 @@
+.hero {
+  padding: 28rpx;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 250, 242, 0.98), rgba(245, 234, 216, 0.96));
+}
+
+.hero__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hero__title {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #1e312d;
+}
+
+.hero__meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7b7166;
+}
+
+.hero__settings {
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(29, 111, 95, 0.08);
+  color: #1d6f5f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.hero__recommend {
+  margin-top: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.hero__recommend-label {
+  font-size: 24rpx;
+  color: #756b60;
+}
+
+.hero__recommend-value {
+  font-size: 28rpx;
+  color: #1d6f5f;
+  font-weight: 700;
+}
+
+.hero__primary {
+  margin-top: 28rpx;
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(145deg, #1d6f5f, #2d8b77);
+  color: #fff;
+}
+
+.hero__primary-label {
+  font-size: 24rpx;
+  opacity: 0.86;
+}
+
+.hero__primary-value {
+  margin-top: 12rpx;
+  font-size: 56rpx;
+  font-weight: 800;
+}
+
+.hero__primary-detail {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.hero__secondary-list {
+  margin-top: 20rpx;
+}
+
+.hero__secondary {
+  margin-top: 16rpx;
+  padding: 24rpx;
+}
+
+.hero__secondary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.hero__secondary-detail {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #6f655a;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 28rpx;
+}
+
+.actions {
+  margin-top: 18rpx;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16rpx;
+}
+
+.actions__item {
+  height: 94rpx;
+}
+
+.insight {
+  padding: 28rpx;
+}
+
+.insight__points {
+  margin-top: 18rpx;
+}
+
+.insight__point {
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(82, 71, 53, 0.08);
+  font-size: 26rpx;
+}
+
+.insight__date {
+  color: #6d6459;
+}
+
+.insight__weight {
+  font-weight: 700;
+}
+
+.insight__empty {
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  color: #83796f;
+  line-height: 1.6;
+}
